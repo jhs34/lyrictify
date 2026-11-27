@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "jhs-lyrictify",
+    "site": "lyrictify-jhs",
     "public": "dist",
     "ignore": [
       "firebase.json",

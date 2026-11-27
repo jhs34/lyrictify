@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: "firebase-hosting-jhs-lyrictify"
+  group: "firebase-hosting-lyrictify-jhs"
   cancel-in-progress: true
 
 jobs:
@@ -33,9 +33,9 @@ jobs:
       - name: Build static site with Vite
         run: npm run build
 
-      - name: Deploy to Firebase Hosting (jhs-lyrictify)
+      - name: Deploy to Firebase Hosting (lyrictify-jhs)
         env:
-          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GITHUB_JHS }}
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PREVIEW_JHS }}
         run: |
           KEY_FILE="$(mktemp)"
           trap 'rm -f "$KEY_FILE"' EXIT
@@ -43,4 +43,4 @@ jobs:
           export GOOGLE_APPLICATION_CREDENTIALS="$KEY_FILE"
           curl -fsSL https://firebase.tools/bin/linux/latest -o "$RUNNER_TEMP/firebase"
           chmod +x "$RUNNER_TEMP/firebase"
-          "$RUNNER_TEMP/firebase" deploy --only hosting --project github-jhs --non-interactive
+          "$RUNNER_TEMP/firebase" deploy --only hosting --project preview-jhs --non-interactive
